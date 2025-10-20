@@ -1,6 +1,5 @@
 from odoo import models, fields
-import datetime
-from dateutil.relativedelta import relativedelta
+
 
 class EstateProperty(models.Model):
     _name = "estate.property"
@@ -15,7 +14,7 @@ class EstateProperty(models.Model):
     postcode = fields.Char(string='Post code')
     date_availability = fields.Date(
         string='Availability date',
-        default=datetime.date.today() + relativedelta(months=3),
+        default=fields.Date.add(fields.Date.today(), months=3),
         copy=False 
     )
     expected_price = fields.Float(string='Expected price', required=True)
@@ -43,5 +42,6 @@ class EstateProperty(models.Model):
     )
     state = fields.Selection(
         string='State',
-        selection= [('new', 'New'), ('offer_received', 'Offer Received'), ('offer_accepted', 'Offer Accepted'), ('sold', 'Sold'), ('cancelled', 'Cancelled')]
+        selection= [('new', 'New'), ('offer_received', 'Offer Received'), ('offer_accepted', 'Offer Accepted'), ('sold', 'Sold'), ('cancelled', 'Cancelled')],
+        default='new'
     )

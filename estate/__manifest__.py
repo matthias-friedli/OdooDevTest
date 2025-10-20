@@ -2,7 +2,6 @@
 
 {
     'name': "Estate",
-
     'depends': [
         'base'
     ],
@@ -11,7 +10,6 @@
         'views/estate_menus.xml',
         'security/ir.model.access.csv',
     ],
-
     'application': True,
     'author': "Odoo S.A.",
     'license': "LGPL-3",
