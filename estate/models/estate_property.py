@@ -1,8 +1,4 @@
-from dateutil.relativedelta import relativedelta
-
-import odoo.fields
 from odoo import fields, models
-from odoo.orm.fields_temporal import Datetime
 
 
 class EstateProperty(models.Model):
