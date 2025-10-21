@@ -1,5 +1,4 @@
 from odoo import models, fields, api
-from datetime import date
 
 
 class EstatePropertyOffer(models.Model):
@@ -15,7 +14,7 @@ class EstatePropertyOffer(models.Model):
         "res.partner",
         required=True
     )
-    poperty_id = fields.Many2one(
+    property_id = fields.Many2one(
         "estate.property",
         required=True
     )
@@ -29,11 +28,12 @@ class EstatePropertyOffer(models.Model):
         string="Deadline"
     )
 
-
     @api.depends("create_date", "validity")
     def _compute_date_deadline(self):
         for record in self:
-            record.date_deadline = fields.Date.add(record.create_date, days=record.validity)
+            if not record.create_date: 
+                record.create_date = fields.Date.today()
+            record.date_deadline = fields.Date.add(fields.Date.to_date(record.create_date), days=record.validity)
 
     def _inverse_date_deadline(self):
         for record in self:
