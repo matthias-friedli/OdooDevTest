@@ -31,7 +31,7 @@ class EstatePropertyOffer(models.Model):
     @api.depends("create_date", "validity")
     def _compute_date_deadline(self):
         for record in self:
-            if not record.create_date: 
+            if not record.create_date:
                 record.create_date = fields.Date.today()
             record.date_deadline = fields.Date.add(fields.Date.to_date(record.create_date), days=record.validity)
 
