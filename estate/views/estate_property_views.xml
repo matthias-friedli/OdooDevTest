@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <odoo>
-    <record id="estate_property_view_list" model="ir.ui.view">
+    <record id="estate_property_list" model="ir.ui.view">
         <field name="name">estate.property.list</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
@@ -16,7 +16,7 @@
         </field>
     </record>
 
-    <record id="estate_property_view_form" model="ir.ui.view">
+    <record id="estate_property_form" model="ir.ui.view">
         <field name="name">estate.property.form</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
@@ -57,7 +57,7 @@
         </field>
     </record>
 
-    <record id="estate_property_view_search" model="ir.ui.view">
+    <record id="estate_property_search" model="ir.ui.view">
         <field name="name">estate.property.search</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
@@ -69,7 +69,7 @@
                 <field name="living_area"/>
                 <field name="facades"/>
                 <filter string="Available 2" name="state" domain="['|', ('state', '=', 'new'), ('state', '=', 'offer_received')]"/>
-                <filter string="Postcode" context="{'group_by': 'postcode'}"/>
+                <filter string="Postcode" name="postcode_group_by" context="{'group_by': 'postcode'}"/>
             </search>
         </field>
     </record>
