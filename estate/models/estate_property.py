@@ -103,5 +103,5 @@ class EstateProperty(models.Model):
     @api.constrains('selling_price', 'expected_price')
     def _check_date_end(self):
         for record in self:
-            if float_compare(record.selling_price, 0.9*record.expected_price, precision_digits=2)<0 and record.selling_price>0:
+            if float_compare(record.selling_price, 0.9 * record.expected_price, precision_digits=2) < 0 and record.selling_price > 0:
                 raise exceptions.ValidationError("The selling price must be at least 90% of the expected price! You must reduce the expected price if you want to accept this offer.")
