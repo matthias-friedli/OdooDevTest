@@ -18,13 +18,13 @@ class EstateProperty(models.Model):
     garage = fields.Boolean()
     garden = fields.Boolean()
     garden_area = fields.Float()
-    garden_orientation = fields.Selection(
-        selection=[('north', 'North'), ('south', 'South'), ('west', 'West'), ('east', 'East')]
-    )
+    garden_orientation = fields.Selection(selection=[('north', 'North'), ('south', 'South'), ('west', 'West'), ('east', 'East')])
     active = fields.Boolean(default=True)
     state = fields.Selection(
         selection=[('new', 'New'), ('received', 'Offer Received'), ('accepted', 'Offer Accepted'), ('sold', 'Sold'), ('cancelled', 'Cancelled')],
-        default='new',
-        copy=False,
-        required=True
+        default='new', copy=False, required=True
     )
+    seller_id = fields.Many2one('res.users', default=lambda self: self.env.user)
+    buyer_id = fields.Many2one('res.partner')
+    tag_ids = fields.Many2many('estate.property.tag', string="Tags")
+    offer_ids = fields.One2many('estate.property.offer', 'partner_id')
