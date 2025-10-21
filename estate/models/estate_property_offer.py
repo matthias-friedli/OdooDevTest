@@ -4,6 +4,11 @@ from odoo import models, fields, api, exceptions
 class EstatePropertyOffer(models.Model):
     _name = "estate.property.offer"
     _description = "Estate Property Offer"
+    
+    _check_offer_price = models.Constraint(
+        'CHECK(price > 0)',
+        'The offer price must be strictly positive.',
+    )
 
     ####################################################
     # FIELDS DECLARATION
