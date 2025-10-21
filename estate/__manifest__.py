@@ -4,12 +4,16 @@
     'depends': ['base'],
     'author': "Victor Decleire",
     'application': True,
+    'license': "LGPL-3",
     # 'description': """
     # Description text
     # """,
     # # data files always loaded at installation
     'data': [
         'security/ir.model.access.csv',
+
+        'views/estate_property_views.xml',
+        'views/estate_menus.xml',
     ],
     # # data files containing optionally loaded demonstration data
     # 'demo': [
