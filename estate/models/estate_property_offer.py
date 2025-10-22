@@ -1,0 +1,50 @@
+from dateutil.relativedelta import relativedelta
+from odoo import api, models, fields
+from odoo.exceptions import UserError
+
+
+class EstatePropertyOffer(models.Model):
+    _name = "estate.property.offer"
+    _description = "estate property offer"
+
+    price = fields.Float()
+    status = fields.Selection(
+        selection=[('accepted', 'Accepted'), ('refused', 'Refused')],
+        copy=False
+    )
+    partner_id = fields.Many2one('res.partner', string="Partner", required=True)
+    property_id = fields.Many2one('estate.property', string="Property", required=True)
+    validity = fields.Integer(default=7)
+    date_deadline = fields.Date(compute="_compute_date_deadline", inverse="_inverse_date_deadline")
+
+    _positive_offer_price = models.Constraint(
+        'CHECK(price > 0)',
+        'The Offer Price must be strictly positive'
+    )
+
+    @api.depends("validity", "create_date")
+    def _compute_date_deadline(self):
+        for offer in self:
+            offer.date_deadline = (offer.create_date or fields.Date.today()) + relativedelta(days=+offer.validity)
+
+    def _inverse_date_deadline(self):
+        for offer in self:
+            offer.validity = (offer.date_deadline - (offer.create_date or fields.Date.today()).date()).days
+
+    def accept_offer(self):
+        for offer in self:
+            if offer.status == 'refused':
+                raise UserError("You cann't accept a refused offer")
+            if offer.property_id.buyer_id:
+                raise UserError("Only one offer can be accepted")
+            offer.property_id.buyer_id = offer.partner_id
+            offer.property_id.selling_price = offer.price
+            offer.status = "accepted"
+        return True
+
+    def refuse_offer(self):
+        for offer in self:
+            if offer.status == 'accepted':
+                raise UserError("You cann't refuse an accepted offer")
+            offer.status = "refused"
+        return True
