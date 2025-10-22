@@ -8,6 +8,7 @@ class EstateProperty(models.Model):
 
     name = fields.Char(required=True)
     description = fields.Text()
+    notes = fields.Html()
     postcode = fields.Char()
     date_availability = fields.Date(copy=False, default=lambda x: add(fields.Date.today(), months=3))
     expected_price = fields.Float(required=True)
