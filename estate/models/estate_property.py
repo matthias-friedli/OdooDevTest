@@ -25,6 +25,7 @@ class EstateProperty(models.Model):
         default="My new house"
     )
     description = fields.Text()
+    notes = fields.Html()
     postcode = fields.Char()
     date_availability = fields.Date(
         string='Available From',
