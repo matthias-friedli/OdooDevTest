@@ -37,7 +37,8 @@ class EstateProperty(models.Model):
         selection=[('north', 'North'), ('east', 'East'), ('south', 'South'), ('west', 'West')],
     )
     state = fields.Selection(
-        selection=[('new', 'New'), ('offer_received', 'Offer Received'), ('offer_accepted', 'Offer Accepted'), ('sold', 'Sold'), ('cancelled', 'Cancelled')],
+        selection=[('new', 'New'), ('offer_received', 'Offer Received'), ('offer_accepted', 'Offer Accepted'),
+                   ('sold', 'Sold'), ('cancelled', 'Cancelled')],
         required=True,
         default='new',
         copy=False
