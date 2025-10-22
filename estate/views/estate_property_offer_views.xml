@@ -7,11 +7,11 @@
             <list string="Offers" decoration-success="status=='accepted'" decoration-danger="status=='refused'">
                 <field name="partner_id"/>
                 <field name="price"/>
+                <field name="status" invisible="True"/> <!-- Needed for decorators and to determine the visibility of the following buttons -->
                 <button name="action_confirm" string="Confirm" type="object" icon="fa-check"
                         invisible="status != 'pending'"/>
                 <button name="action_cancel" string="Cancel" type="object" icon="fa-times"
                         invisible="status != 'pending'"/>
-                <field name="status" invisible="True"/>
                 <field name="property_type_id"/>
             </list>
         </field>
