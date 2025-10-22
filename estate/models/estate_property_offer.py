@@ -27,9 +27,8 @@ class EstatePropertyOffer(models.Model):
         for offer in self:
             offer.date_deadline = (offer.create_date or fields.Datetime.now()) + relativedelta(days=offer.validity)
 
+    # Despite what the docs say, I couldn't get this to update without `onchange`
     @api.onchange('date_deadline')
     def _inverse_deadline(self):
         for offer in self:
-            print((offer.date_deadline - offer.create_date.date()).days)
             offer.validity = (offer.date_deadline - offer.create_date.date()).days
-
